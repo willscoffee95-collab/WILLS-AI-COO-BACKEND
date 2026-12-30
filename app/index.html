@@ -126,6 +126,16 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .subjudul{font-size:22px;margin-top:24px}
 .kodeHp{min-height:46px;border:1.5px solid var(--garis);border-radius:8px;background:none;font-weight:600;padding:0 18px;margin-top:16px;width:100%}.kodeTampil{display:block;margin-top:16px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
 .usul{border:1.5px solid var(--garis);border-radius:8px;margin-top:10px;padding:0 12px}.usul[open]{padding-bottom:12px}.usul summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}.usul summary::-webkit-details-marker{display:none}.usul summary b{font-weight:600}.usul summary span{font-size:15px;color:var(--abu);display:flex;align-items:center;gap:8px;white-space:nowrap}.usul summary span:after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px)}.usul[open] summary span:after{transform:rotate(225deg) translate(-2px,-2px)}
+.tanda.sisi:after{display:none}
+.bahas{position:absolute;z-index:2;left:max(10px,env(safe-area-inset-left));right:calc(56px + env(safe-area-inset-right));top:calc(60px + env(safe-area-inset-top));background:#15171c;color:#fff;border-radius:12px;padding:11px 14px 6px;box-shadow:0 2px 0 rgba(0,0,0,.35)}.bahas[hidden]{display:none}
+.bahas .siapa{display:flex;justify-content:space-between;gap:12px;font:600 15px/1.3 var(--angka);color:#d9d3d2}.bahas .siapa b{font-weight:600}.bahas .siapa span{color:var(--kuning);white-space:nowrap}
+.bahas .inti{font-weight:600;font-size:17px;line-height:1.28;margin-top:2px;text-wrap:pretty}.bahas .ucapan{font-size:15px;line-height:1.36;margin-top:5px;color:#ece7e6}.bahas .ucapan b{font-weight:600;color:#fff}.bahas>.inti:only-child{margin:0 0 6px}
+.bahas .aksi{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin-top:2px}.bahas .aksi button{min-height:44px;border:0;background:none;padding:0;font-weight:600;font-size:15px;color:#fff;text-decoration:underline;text-underline-offset:3px}.bahas .aksi .jawab{margin-left:auto;min-height:36px;padding:0 16px;border-radius:8px;background:var(--kuning);color:#3d2500;text-decoration:none}
+.agenda{border-top:1px solid var(--garis);margin-top:8px}.agenda li{border-bottom:1px solid var(--garis)}.agenda button{display:grid;gap:1px;width:100%;min-height:48px;padding:9px 0;border:0;background:none;text-align:left;line-height:1.35}.agenda b{font-weight:600}.agenda span{color:var(--abu)}.agenda em{font-style:normal;font-size:14px;font-weight:600}.agenda [aria-current]{box-shadow:-18px 0 0 light-dark(#fdeeee,#3a2022);background:light-dark(#fdeeee,#3a2022)}.agenda [aria-current] span{color:inherit}
+.mulaiR{min-height:48px;border:0;border-radius:9px;background:#d7000b;color:#fff;font-weight:600;padding:0 22px;margin-top:18px}
+@media(min-width:1020px){.bahas{left:50%;right:auto;transform:translateX(-50%);top:12px;width:min(480px,calc(100% - 420px))}}
+@media(max-width:1019px) and (orientation:landscape) and (max-height:560px){.bahas{right:auto;top:52px;width:min(300px,42%)}.bahas .inti{font-size:15px}.bahas .ucapan{font-size:14px}}
+@media(min-width:620px) and (max-width:1019px) and (min-height:561px){.bahas{right:auto;width:440px}}
 .batang{margin-top:14px;display:grid;gap:5px}
 .batang li{display:grid;grid-template-columns:92px minmax(0,1fr) 86px;gap:8px;align-items:center;font-size:15px;line-height:1.2}
 .batang i{display:block;height:15px;background:light-dark(#b9b2b1,#77605f);position:relative}
@@ -159,7 +169,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
  <div class="panggung"><canvas id="kantor" role="img" aria-label="Kantor 3D Wills. Moka Boy lagi pada kerja di ruangannya"></canvas><div id="label"></div>
   <div class="atasan"><img src="moka/logo-kecil.png" alt="Wills Coffee"><h2 class="lihat0">Office virtual Wills</h2><time class="jam" id="jam"></time></div>
   <div class="ikon"><button id="musik" aria-pressed="false" aria-label="Musik" title="Musik"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l11-2V16"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="16" r="2.8"/><path class="coret" d="M3 3l18 18"/></svg></button><label class="suara" id="suara" hidden><span class="lihat0">Volume musik</span><input type="range" id="volume" min="0" max="100" value="45"></label>
-   <button id="panggil" aria-pressed="false" aria-label="Panggil semua ke ruang owner" title="Panggil semua"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.4 2.6-5.6 6-5.6s6 2.2 6 5.6"/><path d="M15.6 5.2a3.2 3.2 0 0 1 0 5.7M17.6 14.4c2.1.8 3.4 2.6 3.4 5.1"/></svg></button><button id="semuaR" aria-label="Lihat semua ruangan" title="Lihat semua"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/><path d="M8 11.5l4-3.3 4 3.3V16H8z"/></svg></button><button id="info" aria-label="Cara kerja kantor ini" title="Cara kerja"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.6v.1"/></svg></button><button id="besar" class="zoom" aria-label="Perbesar" title="Perbesar"><span>+</span></button><button id="kecil" class="zoom" aria-label="Perkecil" title="Perkecil"><span>−</span></button></div>
+   <button id="panggil" aria-pressed="false" aria-label="Panggil semua ke ruang meeting" title="Panggil semua buat meeting"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.4 2.6-5.6 6-5.6s6 2.2 6 5.6"/><path d="M15.6 5.2a3.2 3.2 0 0 1 0 5.7M17.6 14.4c2.1.8 3.4 2.6 3.4 5.1"/></svg></button><button id="semuaR" aria-label="Lihat semua ruangan" title="Lihat semua"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/><path d="M8 11.5l4-3.3 4 3.3V16H8z"/></svg></button><button id="info" aria-label="Cara kerja kantor ini" title="Cara kerja"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.6v.1"/></svg></button><button id="besar" class="zoom" aria-label="Perbesar" title="Perbesar"><span>+</span></button><button id="kecil" class="zoom" aria-label="Perkecil" title="Perkecil"><span>−</span></button></div>
+  <section class="bahas" id="bahas" aria-label="Bahasan meeting" aria-live="polite" hidden></section>
   <p class="pesan pergi" id="pesan" role="status"></p>
   <div class="ruangan" id="ruangan" role="group" aria-label="Pilih ruangan"></div>
   <div class="muat" id="muat"><img src="moka/lambai.webp" width="290" height="374" alt=""><span id="muatTeks">Bentar, kantornya lagi disiapin…</span></div>
@@ -235,11 +246,11 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </div></section>
 </div>
 <script src="js/three.min.js"></script>
-<script src="js/v-63eac14a/moka.js"></script>
-<script src="js/v-63eac14a/kantor.js"></script>
-<script src="js/v-63eac14a/office.js"></script>
+<script src="js/v-72dcf0ac/moka.js"></script>
+<script src="js/v-72dcf0ac/kantor.js"></script>
+<script src="js/v-72dcf0ac/office.js"></script>
 <script src="js/alamat.js"></script>
-<script src="js/v-63eac14a/kunci.js"></script>
-<script src="js/v-63eac14a/app.js"></script>
+<script src="js/v-72dcf0ac/kunci.js"></script>
+<script src="js/v-72dcf0ac/app.js"></script>
 </body>
 </html>
