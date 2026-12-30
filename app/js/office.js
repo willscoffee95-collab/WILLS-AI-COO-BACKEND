@@ -4,19 +4,20 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'
 const D=window.WILLS_DATA,awal=D.awal;
 
 /* Isi tiap ruangan ada di js/data.js. Bentuknya bisa dilihat di js/data.contoh.js */
-const R=D.R,urut=D.urut;
+const R=[...D.R],urut=D.urut,MAIN=D.main||['Pemain 1','Pemain 2'];
+/* ruang santai: nggak ada laporannya */
+R.splice(-1,0,{k:'ps',n:'Ruang PS',santai:1,f:[]});
 
 /* Simpan pilihan di perangkat ini saja */
 let P={};try{P=JSON.parse(localStorage.getItem('office-wills-putusan')||'{}')}catch(_){}
 const simpan=()=>{try{localStorage.setItem('office-wills-putusan',JSON.stringify(P))}catch(_){}};
 const sisa=()=>R.reduce((n,r)=>n+nunggu(r),0),ambil=k=>R.find(r=>r.k===k);
-let kini='kepala';
+let kini='kepala',jauh=true;
 
 const POSE={kepala:'lambai',uang:'jempol',gudang:'kepalan',jual:'tunjuk',tim:'salam',hr:'hati',sistem:'silang',pasar:'peace'};
 const diam=matchMedia('(prefers-reduced-motion:reduce)');
 let K3=null;const nunggu=r=>(r.p||[]).filter(p=>!P[p.id]).length,judul=r=>r.nm?r.nm+', '+r.n:r.n;
-function lencana(){$('#ruangan').innerHTML=[R.at(-1),...R.slice(0,-1)].map(r=>{const n=r.owner?sisa():nunggu(r);return `<button data-r="${r.k}" aria-pressed="${r.k===kini&&buka()}"><span>${r.n}${n?`<b>${n}</b>`:''}</span></button>`}).join('');K3?.segarkan()}
-let jauh=true;
+function lencana(){$('#ruangan').innerHTML=[R.at(-1),...R.slice(0,-1)].map(r=>{const n=r.owner?sisa():nunggu(r);return `<button data-r="${r.k}" aria-pressed="${r.k===kini&&(r.santai?!jauh:buka())}"><span>${r.n}${n?`<b>${n}</b>`:''}</span></button>`}).join('');K3?.segarkan()}
 const atap=$('#atas'),luas=matchMedia('(min-width:1020px)'),buka=()=>luas.matches?!jauh:atap.classList.contains('buka');
 let tPesan;const pesan=(t,ms=2600)=>{const e=$('#pesan');e.textContent=t;e.classList.remove('pergi');clearTimeout(tPesan);tPesan=setTimeout(()=>e.classList.add('pergi'),ms)};
 const senang=(k,t)=>K3?.senang(k,t);
@@ -36,11 +37,11 @@ document.addEventListener('visibilitychange',()=>{if(MU.ctx&&MU.nyala)document.h
 
 /* Kantor 3D */
 async function bukaKantor(){const gagal=()=>{$('#muatTeks').textContent='Kantor 3D-nya nggak bisa tampil di perangkat ini. Pilih ruangannya lewat tombol di bawah, ya.'};
- try{if(!window.THREE||!window.Kantor)return gagal();K3=await Kantor($('#kantor'),$('#label'),{nunggu:k=>k==='kamu'?sisa():nunggu(ambil(k)),judul:k=>ambil(k).n,nama:k=>ambil(k)?.nm||'',kosong:k=>!!ambil(k)?.kosong,moka:k=>/^girl[12]$/.test(ambil(k)?.m)?ambil(k).m:'merah',owner:D.owner,pilih:k=>{pilih(k,1);senang(k)},usulan:usulNya,musik:()=>MU.nyala,sekarang:()=>window._jam||new Date(),ketukan:()=>MU.nyala?(MU.ctx.currentTime-MU.mulai-.043)*MU.bpm/60:null});
+ try{if(!window.THREE||!window.Kantor)return gagal();K3=await Kantor($('#kantor'),$('#label'),{nunggu:k=>k==='kamu'?sisa():nunggu(ambil(k)),judul:k=>ambil(k).n,nama:k=>ambil(k)?.nm||'',kosong:k=>!!ambil(k)?.kosong,moka:k=>/^girl[12]$/.test(ambil(k)?.m)?ambil(k).m:'merah',owner:D.owner,main:MAIN,pilih:k=>{pilih(k,1);senang(k)},usulan:usulNya,musik:()=>MU.nyala,sekarang:()=>window._jam||new Date(),ketukan:()=>MU.nyala?(MU.ctx.currentTime-MU.mulai-.043)*MU.bpm/60:null});
   aturSela();new ResizeObserver(aturSela).observe(atap);luas.addEventListener('change',()=>{aturSela();lencana()});if(!jauh)K3.arahkan(kini);$('#muat').classList.add('lepas');window._k3=K3;
   pesan(matchMedia('(hover:none)').matches?'Geser buat keliling, cubit buat zoom, ketuk ruangannya buat baca laporan':'Klik ruangannya buat baca laporan, geser buat muter kantor',6500)}catch(e){console.error(e);K3=null;gagal()}}
 /* bagian layar yang ketutup tombol dan laporan, supaya kantornya selalu pas di sisanya */
-function aturSela(){if(!K3)return;const H=atap.clientHeight,W=atap.clientWidth,b=buka()&&!luas.matches,miring=!luas.matches&&matchMedia('(orientation:landscape) and (max-height:560px)').matches;K3.sisa({atas:miring?8:54,bawah:b&&!miring?H*.54:luas.matches?58:52,kanan:b&&miring?Math.min(400,W*.52):0})}
+function aturSela(){if(!K3)return;const H=atap.clientHeight,W=atap.clientWidth,b=buka()&&!luas.matches,miring=!luas.matches&&matchMedia('(orientation:landscape) and (max-height:560px)').matches;K3.sisa({atas:miring?8:54,bawah:b&&!miring?H*.54:luas.matches?$('#ruangan').offsetHeight+4:52,kanan:b&&miring?Math.min(400,W*.52):0})}
 const laporan=y=>{atap.classList.toggle('buka',y);if(!y)atap.classList.remove('lebar');aturSela();lencana()};
 const usulNya=k=>usulBaru(ambil(k)||{});
 const lihatSemua=()=>{jauh=true;laporan(false);K3?.arahkan('')};
@@ -63,9 +64,9 @@ function kotak(k,r,saran,label){const u=topik(k),id='i'+[...k].reduce((a,c)=>(a*
 const semua=()=>{const a=R.flatMap(r=>(r.p||[]).map(p=>[r,p])),n=p=>{const i=urut.indexOf(p.id);return i<0?-1:i};return a.sort((x,y)=>n(x[1])-n(y[1]))};
 const maks=Math.max(1,...R.flatMap(x=>(x.b||[]).map(y=>y[1])));document.querySelectorAll('[data-isi]').forEach(e=>{const v=D.isi?.[e.dataset.isi];if(v)e.textContent=v});
 const bukaU=new Set();document.addEventListener('toggle',e=>{const k=e.target.dataset?.u;if(k)e.target.open?bukaU.add(k):bukaU.delete(k)},true);
-function panel(){const r=ambil(kini);
+function panel(){const r=ambil(kini);if(r.santai){$('#panel').innerHTML=`<div class="muka"><div><h2>${esc(r.n)}</h2><p class="tugas">${esc(MAIN[0])} sama ${esc(MAIN[1])} lagi tanding bola. Skornya ada di layar gede.</p></div><img src="moka/peace.webp" width="290" height="374" alt=""></div><p class="ket">Ini cuma buat seru-seruan, jadi nggak ada laporannya.</p>`;return}
  let h=`<div class="gagang"><button class="tarik" data-tarik aria-label="Perbesar atau perkecil laporan"></button><button data-tutup aria-label="Tutup laporan"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="muka"><div><h2>${r.owner?(sisa()?sisa()+' keputusan nunggu':'Semua udah dijawab'):judul(r)}</h2><p class="tugas">${r.t}</p>${r.owner?'':`<p class="waktu">Data ${esc(r.w||awal)}</p>`}</div>${r.owner||r.kosong?'':`<img src="moka/${/^girl[12]$/.test(r.m)?r.m:POSE[r.k]}.webp" width="290" height="374" alt="">`}</div>`;
- if(r.owner){h+=semua().map(([a,p])=>putus(a,p,1)).join('');const g=R.filter(x=>usul(x).length);if(g.length)h+=`<h3 class="subjudul">Usulan tim</h3>`+g.map(x=>{const n=usulBaru(x);return `<details class="usul" data-u="${x.k}"${bukaU.has(x.k)?' open':''}><summary><b>${esc(judul(x))}</b><span>${n?n+' usulan':'Udah dijawab'}</span></summary>${usul(x).map(p=>putus(x,p)).join('')}</details>`}).join('');h+=lewat?'<p class="ket">Jawabnya di Claude dulu, ya. Di aplikasi ini baru bisa baca.</p>':'<p class="ket">Pilihanmu dicatat buat laporan pagi. Data Wills belum ada yang berubah, ya.</p>'}
+ if(r.owner){h+=semua().map(([a,p])=>putus(a,p,1)).join('');const g=R.filter(x=>usul(x).length);if(g.length)h+=`<h3 class="subjudul">Usulan tim</h3>`+g.map(x=>{const n=usulBaru(x);return `<details class="usul" data-u="${x.k}"${bukaU.has(x.k)?' open':''}><summary><b>${esc(judul(x))}</b><span>${n?n+' usulan':'Udah dijawab'}</span></summary>${usul(x).map(p=>putus(x,p)).join('')}</details>`}).join('');h+=lewat?'<p class="ket">Jawabnya di Claude dulu, ya. Di aplikasi ini baru bisa baca.</p>'+(OFFICE_APP.salin?'<button class="kodeHp" data-kode>Salin kode HP ini</button><p class="ket">Kirim kodenya ke Claude kalau laporannya mau diperbarui.</p>':''):'<p class="ket">Pilihanmu dicatat buat laporan pagi. Data Wills belum ada yang berubah, ya.</p>'}
  else{h+='<ul class="temuan">'+r.f.map(x=>{const k=kf(r,x),u=T[k];return `<li><div class="atas"><b>${esc(x[0])}</b>${lewat?'':`<button data-t="${esc(k)}" aria-expanded="${!!u?.buka}" aria-label="${u?.buka?'Tutup pertanyaan':'Tanya soal '+esc(x[0])}">${u?.buka?'Tutup':u?.isi.length?'Lihat jawaban':'Tanya'}</button>`}</div>${esc(x[1])}${u?.buka?kotak(k,r,['Kok bisa begini?','Terus harus gimana?','Datanya dari mana?']):''}</li>`}).join('')+'</ul>';
   if(r.b)h+='<ul class="batang">'+r.b.map(([n,a,b])=>`<li class="${a<b?'turun':''}"><span>${n}</span><i style="width:${a/maks*100}%"><u style="left:${b/a*100}%"></u></i><em>${(a/1000).toFixed(1).replace('.',',')} jt</em></li>`).join('')+'</ul><p class="ket">'+esc(D.isi?.batang||'')+'</p>';
   h+=(r.p||[]).map(p=>putus(r,p)).join('');
@@ -74,11 +75,11 @@ function panel(){const r=ambil(kini);
   <dl class="rinci"><div><dt>Datanya dari: </dt><dd>${r.d}.</dd></div><div><dt>Batasnya: </dt><dd>${r.x}</dd></div><div><dt>Orangnya: </dt><dd>${r.o}.</dd></div></dl>`}
  $('#panel').innerHTML=h;$('#panel').scrollTop=0}
 const lembut=()=>diam.matches?'auto':'smooth';
-function pilih(k){const lain=k!==kini||jauh;kini=k;jauh=false;if(lain)K3?.arahkan(k);panel();laporan(true)}
+function pilih(k){const lain=k!==kini||jauh;kini=k;jauh=false;if(lain)K3?.arahkan(k);panel();laporan(luas.matches||!ambil(k).santai);if(ambil(k).santai&&!luas.matches)pesan(MAIN[0]+' sama '+MAIN[1]+' lagi tanding. Skornya ada di layar gede');$('#ruangan [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
 
 /* Tanya: memakai Claude milik yang membuka halaman */
 const otak=window.claude&&claude.use?claude.use('sample').catch(()=>null):Promise.resolve(null);
-const catatan=()=>R.filter(r=>!r.owner).map(r=>'['+r.n+', dibaca '+(r.w||awal)+'] '+r.f.map(x=>x.join(': ')).join(' ')+(r.p||[]).map(p=>' Keputusan menunggu owner: '+p.t+' '+(p.h||'')+' Status: '+(P[p.id]==='ya'?'disetujui':P[p.id]?'ditunda':'belum dijawab')+'.').join('')+usul(r).map(p=>' Usulan bagian ini: '+p.t+' '+p.h+' '+p.e+' Status: '+(P[p.id]==='ya'?'disetujui':P[p.id]?'ditunda':'belum dijawab')+'.').join('')+(r.b?' Omzet per outlet dalam ribu rupiah, 23-29 Des lalu 16-22 Des: '+r.b.map(b=>b.join(' ')).join('; ')+'.':'')).join('\n');
+const catatan=()=>R.filter(r=>!r.owner&&!r.santai).map(r=>'['+r.n+', dibaca '+(r.w||awal)+'] '+r.f.map(x=>x.join(': ')).join(' ')+(r.p||[]).map(p=>' Keputusan menunggu owner: '+p.t+' '+(p.h||'')+' Status: '+(P[p.id]==='ya'?'disetujui':P[p.id]?'ditunda':'belum dijawab')+'.').join('')+usul(r).map(p=>' Usulan bagian ini: '+p.t+' '+p.h+' '+p.e+' Status: '+(P[p.id]==='ya'?'disetujui':P[p.id]?'ditunda':'belum dijawab')+'.').join('')+(r.b?' Omzet per outlet dalam ribu rupiah, 23-29 Des lalu 16-22 Des: '+r.b.map(b=>b.join(' ')).join('; ')+'.':'')).join('\n');
 const lihatAlir=k=>[...document.querySelectorAll('.tanya')].find(x=>x.dataset.k===k)?.querySelector('.alir');
 function soal(k){const [jenis,rk,x]=k.split('|'),r=ambil(rk);if(jenis==='p'){const p=[...(r.p||[]),...usul(r)].find(y=>y.id===x);return p?`Pertanyaan ini soal ${p.e?'USULAN dari kamu buat pemilik':'KEPUTUSAN yang menunggu pemilik'}: "${p.t}" (${p.h||''}${p.e?' Hasil yang diharapkan: '+p.e:''}). Bantu dia menimbang: sebut manfaat, risiko, atau langkahnya sesuai yang ditanya. Jangan mendesak, pilihan tetap di tangan dia.`:''}
  if(jenis==='f'){const f=r.f.find(y=>y[0]===x);return f?`Pertanyaan ini soal LAPORAN: "${f.join(': ')}".`:''}return ''}
@@ -97,6 +98,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-r]'
  else if(b.dataset.tutup!==undefined)laporan(false);
  else if(b.dataset.p!==undefined){const id=b.dataset.p,v=b.dataset.v;if(v)P[id]=v;else delete P[id];simpan();catat(id,v);segar();if(v==='ya'){const pr=R.find(x=>[...(x.p||[]),...usul(x)].some(y=>y.id===id));if(pr)senang(pr.k,'Siap!')}[...document.querySelectorAll('[data-p]')].find(x=>x.dataset.p===id)?.focus({preventScroll:true})}
  else if(b.dataset.t!==undefined){const k=b.dataset.t,u=topik(k);u.buka=!u.buka;segar();const c=[...document.querySelectorAll('[data-t]')].find(x=>x.dataset.t===k);c?.focus({preventScroll:true});if(u.buka){const w=[...document.querySelectorAll('.tanya')].find(x=>x.dataset.k===k);w?.scrollIntoView({behavior:lembut(),block:'nearest'});if(matchMedia('(hover:hover)').matches)w?.querySelector('input').focus({preventScroll:true})}}
+ else if(b.dataset.kode!==undefined)OFFICE_APP.salin().then(y=>{if(y)b.textContent='Udah disalin';else{const c=document.createElement('code');c.className='kodeTampil';c.textContent=OFFICE_APP.kode;b.replaceWith(c)}});
  else if(b.dataset.s)tanya(b.closest('.tanya').dataset.k,b.dataset.s)});
 /* pegangan laporan di HP: ketuk atau tarik */
 let tarik=null;document.addEventListener('pointerdown',e=>{if(e.target.closest?.('[data-tarik]'))tarik={y:e.clientY}});

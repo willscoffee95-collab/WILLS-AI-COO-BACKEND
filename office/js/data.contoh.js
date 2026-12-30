@@ -5,6 +5,10 @@ window.WILLS_DATA={
   "Owner 1",
   "Owner 2"
  ],
+ "main": [
+  "Pemain 1",
+  "Pemain 2"
+ ],
  "isi": {},
  "urut": [],
  "R": [

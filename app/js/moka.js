@@ -70,7 +70,7 @@ function siapkan(logo){
  const gadis=(w,rok)=>({kerudung:gabung([b(kainKepala,w),b(lapisK,w),...lipatB.map(g=>b(g,w)),b(tepiKain,'#fffaf3')]),jatuh:gabung([b(jatuh,w),...lipat(w)]),rok:gabung([b(rokD,rok),b(cyl(.3185,.3205,.018,40,true),'#fff',{y:-.395,sz:.88})]),
   rokDuduk:gabung([b(bulatKotak(.46,.44,.2,.1),rok,{y:-.135,z:.1}),b(bulatKotak(.45,.17,.3,.07),rok,{y:-.36,z:.245}),b(bulatKotak(.454,.174,.018,.07),'#fff',{y:-.345,z:.245})])});
  const wadahG=gabung([b(cyl(.272,.236,.36,8),'#fff',{y:.245}),b(cyl(.2,.15,.075,8),'#fff',{y:.035})]),gagangG=gabung([b(gagang,HITAM,{x:-.05}),b(bola(.038,12),HITAM,{x:.358,y:.072}),b(box(.09,.085,.075),'#c9ccd0',{x:.3,y:.425})]);
- geo={badanG:badan(MERAH,1),betisG:gabung([b(cyl(.066,.062,.2,18),'#2a2426',{y:-.07})]),girl1:gadis('#ecd9bd','#2a2426'),girl2:gadis('#b98d6b','#2a2426'),wadahG,gagangG,merah:{badan:badan(MERAH),lengan:lengan(PUTIH),siku:siku(PUTIH,MERAH),topi:topi(HITAM)},hitam:{badan:badan('#1f1f22'),lengan:lengan(PUTIH),siku:siku(PUTIH,'#1f1f22'),topi:topi(MERAH)},
+ geo={stik:gabung([b(bulatKotak(.15,.075,.032,.03),'#fff',{y:-.016}),b(kapsul(.02,.045),'#fff',{x:.07,y:-.004,z:.04,rx:Math.PI/2-.15,rz:0,ry:.25}),b(kapsul(.02,.045),'#fff',{x:-.07,y:-.004,z:.04,rx:Math.PI/2-.15,ry:-.25}),b(cyl(.013,.013,.014,12),HITAM,{x:.032,y:.02,z:.012}),b(cyl(.013,.013,.014,12),HITAM,{x:-.032,y:.02,z:.012}),b(box(.05,.004,.024),'#22252b',{y:.017,z:-.018})]),badanG:badan(MERAH,1),betisG:gabung([b(cyl(.066,.062,.2,18),'#2a2426',{y:-.07})]),girl1:gadis('#ecd9bd','#2a2426'),girl2:gadis('#b98d6b','#2a2426'),wadahG,gagangG,merah:{badan:badan(MERAH),lengan:lengan(PUTIH),siku:siku(PUTIH,MERAH),topi:topi(HITAM)},hitam:{badan:badan('#1f1f22'),lengan:lengan(PUTIH),siku:siku(PUTIH,'#1f1f22'),topi:topi(MERAH)},merahTopi:{badan:badan(MERAH),lengan:lengan(PUTIH),siku:siku(PUTIH,MERAH),topi:topi(MERAH)},
   tKi:tangan(1),tKa:tangan(-1),pKi:paha(1),pKa:paha(-1),betis,sepatu,kepalaLogam,
   muka:new T.CylinderGeometry(.3085,.2485,.4,2,1,true,-Math.PI/4,Math.PI/2),
   lgTopi:new T.SphereGeometry(.2655,14,8,Math.PI/2-.52,1.04,.66,.62),
@@ -78,19 +78,19 @@ function siapkan(logo){
 }
 const mesh=(g,m,bayang=true)=>{const x=new T.Mesh(g,m);x.castShadow=bayang;x.receiveShadow=false;return x};
 /* Kerangka: akar > badan > kepala, lengan; akar > paha > betis > kaki */
-function buat(warna='merah'){const W=/^girl/.test(warna)?geo[warna]:null,G=W?geo.merah:geo[warna],k={},grup=(o,x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);o.add(g);return g};
+function buat(warna='merah',stik){const W=/^girl/.test(warna)?geo[warna]:null,G=W?geo.merah:geo[warna],k={},grup=(o,x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);o.add(g);return g};
  k.induk=new T.Group();k.akar=grup(k.induk,0,0,0);k.pinggul=grup(k.akar,0,.5,0);k.badan=grup(k.pinggul,0,.02,0);k.badan.add(mesh(W?geo.badanG:G.badan,bahan.kain));
  if(!W){k.badan.add(mesh(geo.lgDada,bahan.lg,false),mesh(geo.lgPunggung,bahan.lg,false));k.badan.children.slice(-2).forEach(m=>m.scale.z=.8)}else k.badan.add(mesh(W.jatuh,bahan.kerudung));
  k.kepala=grup(k.badan,0,.425,0);k.kepala.scale.setScalar(1.12);if(W){k.kepala.add(mesh(geo.wadahG,bahan.logam),mesh(geo.gagangG,bahan.licin),mesh(W.kerudung,bahan.kerudung));k.rok=mesh(W.rok,bahan.kerudung);k.rokDuduk=mesh(W.rokDuduk,bahan.kain);k.rokDuduk.visible=false;k.pinggul.add(k.rok,k.rokDuduk)}else{k.kepala.add(mesh(geo.kepalaLogam,bahan.logam),mesh(G.topi,bahan.licin),mesh(geo.lgTopi,bahan.lg,false));k.kepala.children[2].position.y=.468;k.kepala.children[2].scale.y=.95}k.daftarMuka=W?bahan.mukaG:bahan.muka;
  k.muka=mesh(geo.muka,k.daftarMuka.biasa,false);k.muka.position.y=W?.266:.26;if(W)k.muka.scale.set(.93,.9,.95);k.kepala.add(k.muka);
  for(const [s,n] of [[1,'Ki'],[-1,'Ka']]){k['bahu'+n]=grup(k.badan,s*.238,.335,0);k['bahu'+n].add(mesh(G.lengan,bahan.kain));k['siku'+n]=grup(k['bahu'+n],0,-.19,0);k['siku'+n].add(mesh(G.siku,bahan.kain));k['tangan'+n]=grup(k['siku'+n],0,-.195,0);k['tangan'+n].add(mesh(geo['t'+n],bahan.kain));
   k['paha'+n]=grup(k.pinggul,s*.112,-.02,0);if(!W)k['paha'+n].add(mesh(geo['p'+n],bahan.kain));k['lutut'+n]=grup(k['paha'+n],0,-.165,0);k['lutut'+n].add(mesh(W?geo.betisG:geo.betis,bahan.kain));k['kaki'+n]=grup(k['lutut'+n],0,-.17,0);k['kaki'+n].add(mesh(geo.sepatu,bahan.kain))}
- const m=new T.Group();m.visible=false;m.add(mesh(gabung([b(cyl(.045,.036,.09,16),'#fff'),b(cyl(.0465,.0445,.032,16),MERAH,{y:-.004}),b(cyl(.048,.048,.012,16),HITAM,{y:.048})]),bahan.kain));m.position.set(0,-.09,.075);m.rotation.x=1.3;k.tanganKa.add(m);k.gelas=m;
+ const m=new T.Group();m.visible=false;m.add(mesh(gabung([b(cyl(.045,.036,.09,16),'#fff'),b(cyl(.0465,.0445,.032,16),MERAH,{y:-.004}),b(cyl(.048,.048,.012,16),HITAM,{y:.048})]),bahan.kain));m.position.set(0,-.09,.075);m.rotation.x=1.3;k.tanganKa.add(m);k.gelas=m;if(stik){k.stik=mesh(geo.stik,bahan.licin);k.stik.scale.setScalar(1.25);k.stik.visible=false;k.badan.add(k.stik)}
  return new Tokoh(k)}
 
 /* Sudut sendi yang dikejar tiap gerakan; semuanya diredam supaya perpindahannya halus */
 const NOL={py:0,px:0,pz:0,bx:0,by:0,bz:0,kx:0,ky:0,kz:0,aKx:0,aKz:.13,aKy:0,sK:-.25,aRx:0,aRz:-.13,aRy:0,sR:-.25,tKx:0,tRx:0,hKx:0,hKz:.03,lK:.04,fK:0,hRx:0,hRz:-.03,lR:.04,fR:0,gepeng:0};
-const SENDI=Object.keys(NOL);
+const SENDI=Object.keys(NOL),STIK=[.12,.36];
 class Tokoh{constructor(k){Object.assign(this,k);this.v={...NOL};this.g={...NOL};this.t=Math.random()*20;this.fase=Math.random()*6;this.aksi='diam';this.kedipNanti=1+Math.random()*3;this.kedip=0;this.acak=Math.random()*10;this.sejak=0}
  ganti(a){if(this.aksi!==a){this.aksi=a;this.sejak=0}}
  langkah(dt,o){this.t+=dt;this.sejak+=dt;const t=this.t,g=Object.assign(this.g,NOL),s=Math.sin,c=Math.cos,a=this.aksi,z=this.acak;let laju=9,muka='biasa';
@@ -99,8 +99,11 @@ class Tokoh{constructor(k){Object.assign(this,k);this.v={...NOL};this.g={...NOL}
    g.hKx=-p*.72;g.hRx=p*.72;g.lK=.12+Math.max(0,q)*1.05;g.lR=.12+Math.max(0,-q)*1.05;g.fK=-.1+Math.max(0,-p)*.42-Math.max(0,q)*.2;g.fR=-.1+Math.max(0,p)*.42-Math.max(0,-q)*.2;
    g.by=p*.2;g.bx=.09;g.bz=-p*.05;g.kx=-.05+Math.abs(p)*.05;g.ky=-p*.16+s(t*.7+z)*.1;g.kz=p*.05+(o.belok||0)*.14;
    g.aKx=p*.85;g.aRx=-p*.85;g.sK=-.55-Math.max(0,-p)*.55;g.sR=-.55-Math.max(0,p)*.55;g.aKz=.2;g.aRz=-.2;g.tKx=-p*.25;g.tRx=p*.25;g.gepeng=Math.abs(p)*.02-.01}
-  else if(a==='duduk'||a==='pikir'||a==='ngopi'||a==='regang'||a==='telepon'){laju=8;g.hKx=-1.42;g.hRx=-1.42;g.hKz=.13;g.hRz=-.13;g.lK=1.28+s(t*2.1+z)*.12;g.lR=1.28+s(t*2.1+z+1.6)*.12;g.fK=.15+s(t*2.1+z)*.12;g.fR=.15;g.bx=.07+napas*.012;g.by=s(t*.45+z)*.07;g.kx=.08+s(t*.8+z)*.04;g.ky=s(t*.5+z)*.3;g.kz=s(t*.6+z)*.06;
+  else if(a==='duduk'||a==='pikir'||a==='ngopi'||a==='regang'||a==='telepon'||a==='main'||a==='gol'||a==='kalah'){laju=8;g.hKx=-1.42;g.hRx=-1.42;g.hKz=.13;g.hRz=-.13;g.lK=1.28+s(t*2.1+z)*.12;g.lR=1.28+s(t*2.1+z+1.6)*.12;g.fK=.15+s(t*2.1+z)*.12;g.fR=.15;g.bx=.07+napas*.012;g.by=s(t*.45+z)*.07;g.kx=.08+s(t*.8+z)*.04;g.ky=s(t*.5+z)*.3;g.kz=s(t*.6+z)*.06;
    const m=s(t*.55+z)>-.35,j=m?1:.12;g.aKx=-.78+s(t*13)*.05*j;g.aRx=-.78+s(t*13+2)*.05*j;g.sK=-.98+s(t*17+1)*.08*j;g.sR=-.98+s(t*15)*.08*j;g.aKz=.02;g.aRz=-.02;g.aKy=-.2;g.aRy=.2;g.tKx=-.15+s(t*19)*.22*j;g.tRx=-.15+s(t*18+2)*.22*j;muka=m?'fokus':'biasa';
+   if(a==='main'){const q=s(t*.9+z)+s(t*2.1+z*2)*.6;laju=9;g.aKx=g.aRx=-.62;g.sK=g.sR=-1.12;g.aKy=-.5;g.aRy=.5;g.aKz=-.03;g.aRz=.03;g.tKx=.1+s(t*17)*.1;g.tRx=.1+s(t*15+1)*.1;g.bx=.12+s(t*1.3+z)*.03;g.bz=-q*.05;g.by=q*.05;g.kx=.06+s(t*1.1+z)*.03;g.ky=s(t*.8+z)*.1;g.kz=-q*.06;muka=s(t*.6+z)>.72?'ngomong':'fokus'}
+   if(a==='gol'){laju=15;const u=Math.abs(s(this.sejak*6.5));g.py=u*.07;g.aKx=g.aRx=-2.75;g.sK=g.sR=-.35-u*.35;g.aKz=.38;g.aRz=-.38;g.aKy=g.aRy=0;g.bx=-.1;g.kx=-.14;g.kz=s(this.sejak*6.5)*.1;g.ky=0;g.tKx=g.tRx=0;muka='senang'}
+   if(a==='kalah'){laju=6;g.aKx=g.aRx=-.5;g.sK=g.sR=-.85;g.aKy=-.35;g.aRy=.35;g.bx=.26;g.kx=.34;g.ky=s(this.sejak*4)*.2;g.kz=.05;g.tKx=g.tRx=.1;muka='kedip'}
    if(a==='pikir'){g.aRx=-1.05;g.sR=-2.0;g.aRy=.55;g.kx=.02;g.kz=.16;g.ky=.25+s(t*.9)*.12;g.aKx=-.75;g.sK=-.95;muka='biasa'}
    if(a==='ngopi'){const u=Math.max(0,s(Math.min(this.sejak,4)*1.55-.6));g.aRx=-.8-u*.62;g.sR=-1.05-u*.92;g.aRy=.3+u*.25;g.kx=.05-u*.24;g.tRx=.15;muka=u>.6?'kedip':'biasa'}
    if(a==='regang'){const u=Math.min(1,this.sejak*1.6)*Math.min(1,Math.max(0,3.4-this.sejak)*1.6);g.aKx=-.78-u*2.15;g.aRx=-.78-u*2.15;g.sK=-.98+u*.75;g.sR=-.98+u*.75;g.aKz=.02+u*.28;g.aRz=-.02-u*.28;g.bx=.07-u*.26;g.kx=.08-u*.34;g.bz=s(t*2)*.07*u;muka=u>.4?'kedip':'biasa'}
@@ -122,7 +125,7 @@ class Tokoh{constructor(k){Object.assign(this,k);this.v={...NOL};this.g={...NOL}
   this.bahuKi.rotation.set(v.aKx,v.aKy,v.aKz);this.bahuKa.rotation.set(v.aRx,v.aRy,v.aRz);this.sikuKi.rotation.x=v.sK;this.sikuKa.rotation.x=v.sR;this.tanganKi.rotation.x=v.tKx;this.tanganKa.rotation.x=v.tRx;
   this.pahaKi.rotation.set(v.hKx,0,v.hKz);this.pahaKa.rotation.set(v.hRx,0,v.hRz);this.lututKi.rotation.x=v.lK;this.lututKa.rotation.x=v.lR;this.kakiKi.rotation.x=v.fK;this.kakiKa.rotation.x=v.fR;
   if(this.rok){const d=(v.hKx+v.hRx)/2<-.85,h=Math.abs(v.hKx-v.hRx);this.rok.visible=!d;this.rokDuduk.visible=d;this.rok.scale.z=1+h*.42;this.rok.rotation.x=Math.max(-.35,(v.hKx+v.hRx)*.22);this.rok.rotation.z=(v.hKz+v.hRz)*.5}
-  this.gelas.visible=a==='ngopi'||!!this.bawaGelas;
+  this.gelas.visible=a==='ngopi'||!!this.bawaGelas;if(this.stik){const y=this.stik.visible=a==='main'||a==='kalah';if(y){this.stik.position.set(0,STIK[0]+(v.aKx+.62)*-.2,STIK[1]);this.stik.rotation.set(.35-v.bx*.4,0,0)}}
   this.kedipNanti-=dt;if(this.kedipNanti<0){this.kedip=.13;this.kedipNanti=1.6+Math.random()*3.6}if(this.kedip>0){this.kedip-=dt;if(muka!=='senang')muka='kedip'}
   if(this.ekspresi!==muka){this.ekspresi=muka;this.muka.material=this.daftarMuka[muka]}}
 }

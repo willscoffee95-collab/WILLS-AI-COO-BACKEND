@@ -76,7 +76,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 @media(min-width:1020px){
  .kantor{display:grid;grid-template-columns:minmax(0,1fr) 410px}
  .panggung,.panel{position:relative;inset:auto}.panel{height:100%;padding-top:18px}.gagang{display:none}
- .panggung{height:100%}.ruangan{justify-content:safe center;padding-bottom:10px}.ruangan button{padding:0 2px}.ruangan button>span{padding:0 8px;gap:5px}.atasan img{width:70px}.jam{font-size:22px}
+ .panggung{height:100%}.ruangan{flex-wrap:wrap;justify-content:center;padding-bottom:8px}.ruangan button{padding:0 2px;height:38px}.ruangan button>span{padding:0 8px;gap:5px}.atasan img{width:70px}.jam{font-size:22px}
 }
 .temuan{margin-top:12px;border-top:1px solid var(--garis)}
 .temuan li{padding:10px 0;border-bottom:1px solid var(--garis)}
@@ -91,6 +91,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .putus a.ya{display:inline-grid;place-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#202020;color:#fff;font-weight:600;text-decoration:none}
 .keClaude{display:grid;place-items:center;min-height:46px;border-radius:8px;background:#d7000b;color:#fff;font-weight:600;text-decoration:none;margin-top:16px}
 .subjudul{font-size:22px;margin-top:24px}
+.kodeHp{min-height:46px;border:1.5px solid var(--garis);border-radius:8px;background:none;font-weight:600;padding:0 18px;margin-top:16px;width:100%}.kodeTampil{display:block;margin-top:16px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
 .usul{border:1.5px solid var(--garis);border-radius:8px;margin-top:10px;padding:0 12px}.usul[open]{padding-bottom:12px}.usul summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}.usul summary::-webkit-details-marker{display:none}.usul summary b{font-weight:600}.usul summary span{font-size:15px;color:var(--abu);display:flex;align-items:center;gap:8px;white-space:nowrap}.usul summary span:after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px)}.usul[open] summary span:after{transform:rotate(225deg) translate(-2px,-2px)}
 .batang{margin-top:14px;display:grid;gap:5px}
 .batang li{display:grid;grid-template-columns:92px minmax(0,1fr) 86px;gap:8px;align-items:center;font-size:15px;line-height:1.2}

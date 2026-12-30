@@ -29,14 +29,17 @@ let ajak=null;const terpasang=matchMedia('(display-mode:standalone)').matches||n
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ajak=e;$('#pasang').hidden=false});
 $('#pasang').addEventListener('click',async()=>{if(!ajak)return;ajak.prompt();await ajak.userChoice;ajak=null;$('#pasang').hidden=true});
 if(!terpasang&&ios&&ALAMAT)$('#caraIos').hidden=false;
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* kalau ada versi baru, muat ulang sendiri: langsung kalau baru dibuka, atau nanti waktu aplikasinya ditinggal */
+if('serviceWorker'in navigator){const ada=!!navigator.serviceWorker.controller;let sudah=false;const ulang=()=>{if(!sudah){sudah=true;location.reload()}};
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!ada)return;if(performance.now()<25000||document.hidden)ulang();else document.addEventListener('visibilitychange',()=>{if(document.hidden)ulang()})});
+ navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* tanpa server: pakai kunci HP */
 async function modeKunci(){$('#masuk').hidden=true;
  if(!window.isSecureContext||!window.indexedDB||!crypto.subtle){kabar('Browser ini nggak bisa dipakai. Coba buka di Chrome atau Safari biasa, ya.',1);return}
  if(ios&&!terpasang&&!baca('wills-office-lanjut')){$('#caraIos').hidden=false;$('#lanjut').hidden=false;$('#lanjut').onclick=()=>{tulis('wills-office-lanjut','1');location.reload()};kabar('Di iPhone, pasang dulu ke layar utama, terus buka dari ikonnya.');return}
  let o;try{o=await KunciHP.ambil()}catch(_){kabar('Kunci HP-nya gagal dibuat. Jangan pakai mode penyamaran, ya.',1);return}
  const muat=async()=>{const r=await fetch('data/'+o.berkas+'.json',{cache:'no-store'});if(r.status===404)return null;if(!r.ok)throw Error('server');return KunciHP.isi(o,await r.json())};
- const siap=d=>{d.putusan=d.putusan||{};d.tanya=[];data=d;tulis(kunciP,JSON.stringify(d.putusan));const t=d.tautan||'';OFFICE_APP.lewat=k=>t+(k?'#'+k:'');mulai();$('#keluar').hidden=true;segarkan=async()=>{if(document.hidden)return;try{const b=await muat();if(b&&JSON.stringify(b.data)!==JSON.stringify(data.data))location.reload()}catch(_){}}};
+ const siap=d=>{d.putusan=d.putusan||{};d.tanya=[];data=d;tulis(kunciP,JSON.stringify(d.putusan));const t=d.tautan||'';OFFICE_APP.lewat=k=>t+(k?'#'+k:'');OFFICE_APP.kode=o.kode;OFFICE_APP.salin=async()=>{try{await navigator.clipboard.writeText(o.kode);return true}catch(_){return false}};mulai();$('#keluar').hidden=true;segarkan=async()=>{if(document.hidden)return;try{const b=await muat();if(b&&JSON.stringify(b.data)!==JSON.stringify(data.data))location.reload()}catch(_){}}};
  const tunggu=async awal=>{try{const d=await muat();if(d){siap(d);return true}}catch(e){if(awal){kabar(navigator.onLine===false?'Internetnya lagi mati. Buka lagi nanti, ya.':'Laporannya belum bisa dibuka. Coba lagi sebentar, ya.',1)}}return false};
  kabar('Bentar, laporannya lagi diambil…');if(await tunggu(1))return;
  $('#kotakKode').hidden=false;$('#kode').textContent=o.kode;if(!$('#kabar').classList.contains('salah'))kabar('');
