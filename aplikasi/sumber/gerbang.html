@@ -1,0 +1,26 @@
+<style>
+#gerbang{min-height:100vh;min-height:100dvh;background:#d7000b;color:#fff;display:grid;align-content:center;justify-items:center;gap:6px;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));text-align:center}
+#gerbang[hidden],#isiOffice[hidden],#gerbang [hidden]{display:none}
+#gerbang .tokoh{width:min(46vw,190px);height:auto}
+#gerbang h1{font-size:34px;margin-top:4px}
+#masuk{width:min(100%,340px);display:grid;gap:10px;margin-top:16px;text-align:left}
+#masuk label{font-weight:600}
+#masuk input{height:52px;border:0;border-radius:10px;background:#fff;color:#202020;padding:0 14px;font-size:17px}
+#masuk button,#pasang{height:52px;border:0;border-radius:10px;background:#202020;color:#fff;font-weight:700;font-size:17px;padding:0 22px}#masuk button:disabled{opacity:.6}
+#pasang{background:#fff;color:#a50009;margin-top:14px}
+#kabar{min-height:24px;margin-top:10px;max-width:36ch}#kabar.salah{background:#fff;color:#a50009;font-weight:600;border-radius:8px;padding:8px 14px}
+#kotakKode{width:min(100%,340px);display:grid;gap:12px;margin-top:10px}#kotakKode code{display:block;background:#fff;color:#202020;border-radius:10px;padding:12px;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;text-align:left}#salin,#lanjut{height:52px;border:0;border-radius:10px;background:#202020;color:#fff;font-weight:700;font-size:17px;padding:0 22px}#lanjut{background:none;text-decoration:underline;font-weight:600;font-size:15px}.kecil{font-size:14px}
+#caraIos{font-size:15px;margin-top:14px;max-width:34ch}
+#gerbang :focus-visible{outline-color:#ffd56b}
+#keluar{border:1.5px solid var(--garis);border-radius:9px;background:none;min-height:44px;padding:0 16px;font-weight:600;margin-top:26px}
+</style>
+<main id="gerbang">
+ <img class="tokoh" src="moka/lambai.webp" width="290" height="374" alt="">
+ <h1>Wills Office</h1>
+ <form id="masuk"><label for="sandi">Sandi owner</label><input id="sandi" type="password" autocomplete="current-password" enterkeyhint="go"><button>Masuk</button></form>
+ <p id="kabar" role="status"></p>
+ <div id="kotakKode" hidden><p>HP ini belum punya laporan. Salin kode ini, terus kirim ke Claude di chat.</p><code id="kode"></code><button id="salin">Salin kode</button><p class="kecil">Kode ini bukan sandi, jadi aman dikirim. Laporannya nanti cuma bisa dibuka di HP ini.</p></div>
+ <button id="lanjut" hidden>Lanjut tanpa dipasang</button>
+ <button id="pasang" hidden>Pasang di layar HP</button>
+ <p id="caraIos" hidden>Biar jadi aplikasi di iPhone: tekan tombol Bagikan, lalu pilih Tambah ke Layar Utama.</p>
+</main>

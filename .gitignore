@@ -1,0 +1,7 @@
+# Data asli Wills: jangan pernah masuk ke repo ini
+office/js/data.js
+__pycache__/
+*.wav
+*.mid
+aplikasi/kunci.txt
+aplikasi/putusan.json

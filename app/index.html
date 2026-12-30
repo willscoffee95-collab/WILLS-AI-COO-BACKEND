@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wills Office</title>
+<meta name="description" content="Aplikasi office owner Wills Coffee.">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#d7000b">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wills Office"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon/ikon-192.png"><link rel="apple-touch-icon" href="ikon/apple-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1112);--ink:light-dark(#202020,#f6efee);--abu:light-dark(#5b5555,#bfb0ae);--garis:light-dark(#e4dcdb,#46302f);--latar:light-dark(#d7000b,#4a0208);--merah:light-dark(#d7000b,#ff6a62);--panel:light-dark(#fff,#261819);--kuning:#ffd56b;--angka:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(27px,3.4vw,38px);line-height:1.08;font-weight:700;letter-spacing:-.01em;max-width:22ch}
+h3{font-size:19px;line-height:1.25;font-weight:700}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #1f5fbf;outline-offset:2px}
+.band{padding-block:clamp(36px,5vw,68px);padding-inline:max(4vw,16px)}.isi{max-width:1320px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#gerbang{min-height:100vh;min-height:100dvh;background:#d7000b;color:#fff;display:grid;align-content:center;justify-items:center;gap:6px;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));text-align:center}
+#gerbang[hidden],#isiOffice[hidden],#gerbang [hidden]{display:none}
+#gerbang .tokoh{width:min(46vw,190px);height:auto}
+#gerbang h1{font-size:34px;margin-top:4px}
+#masuk{width:min(100%,340px);display:grid;gap:10px;margin-top:16px;text-align:left}
+#masuk label{font-weight:600}
+#masuk input{height:52px;border:0;border-radius:10px;background:#fff;color:#202020;padding:0 14px;font-size:17px}
+#masuk button,#pasang{height:52px;border:0;border-radius:10px;background:#202020;color:#fff;font-weight:700;font-size:17px;padding:0 22px}#masuk button:disabled{opacity:.6}
+#pasang{background:#fff;color:#a50009;margin-top:14px}
+#kabar{min-height:24px;margin-top:10px;max-width:36ch}#kabar.salah{background:#fff;color:#a50009;font-weight:600;border-radius:8px;padding:8px 14px}
+#kotakKode{width:min(100%,340px);display:grid;gap:12px;margin-top:10px}#kotakKode code{display:block;background:#fff;color:#202020;border-radius:10px;padding:12px;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;text-align:left}#salin,#lanjut{height:52px;border:0;border-radius:10px;background:#202020;color:#fff;font-weight:700;font-size:17px;padding:0 22px}#lanjut{background:none;text-decoration:underline;font-weight:600;font-size:15px}.kecil{font-size:14px}
+#caraIos{font-size:15px;margin-top:14px;max-width:34ch}
+#gerbang :focus-visible{outline-color:#ffd56b}
+#keluar{border:1.5px solid var(--garis);border-radius:9px;background:none;min-height:44px;padding:0 16px;font-weight:600;margin-top:26px}
+</style>
+<main id="gerbang">
+ <img class="tokoh" src="moka/lambai.webp" width="290" height="374" alt="">
+ <h1>Wills Office</h1>
+ <form id="masuk"><label for="sandi">Sandi owner</label><input id="sandi" type="password" autocomplete="current-password" enterkeyhint="go"><button>Masuk</button></form>
+ <p id="kabar" role="status"></p>
+ <div id="kotakKode" hidden><p>HP ini belum punya laporan. Salin kode ini, terus kirim ke Claude di chat.</p><code id="kode"></code><button id="salin">Salin kode</button><p class="kecil">Kode ini bukan sandi, jadi aman dikirim. Laporannya nanti cuma bisa dibuka di HP ini.</p></div>
+ <button id="lanjut" hidden>Lanjut tanpa dipasang</button>
+ <button id="pasang" hidden>Pasang di layar HP</button>
+ <p id="caraIos" hidden>Biar jadi aplikasi di iPhone: tekan tombol Bagikan, lalu pilih Tambah ke Layar Utama.</p>
+</main>
+<div id="isiOffice" hidden>
+<style>
+.kantor{position:relative;height:100vh;height:100dvh;min-height:300px;background:#1b1112;color:#fff;overflow:hidden}
+.panggung{position:absolute;inset:0;overflow:hidden;background:#bcd6dc}
+#kantor{display:block;width:100%;height:100%;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}#kantor:active{cursor:grabbing}
+#label{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tanda{position:absolute;left:0;top:0;display:block;touch-action:none;border:0;border-radius:10px;background:#fff;color:#202020;padding:3px 9px 4px;font:600 14px/1.12 var(--angka);text-align:center;white-space:nowrap;pointer-events:auto;box-shadow:0 1px 0 rgba(0,0,0,.35);will-change:transform}
+.tanda:before{content:"";position:absolute;left:-4px;right:-4px;top:-8px;bottom:-12px}
+.tanda:after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:#fff;border-bottom:0}
+.tanda b{display:block;font-weight:700}.tanda span{display:block;font-size:13px;color:#5b5555}.tanda [hidden]{display:none}
+.tanda i{position:absolute;right:-9px;top:-9px;min-width:20px;height:20px;border-radius:10px;padding:0 5px;display:grid;place-items:center;background:var(--kuning);color:#3d2500;font:700 14px/1 var(--angka)}.tanda i[hidden]{display:none}
+.tanda.bos{background:#202020;color:#fff}.tanda.bos:after{border-top-color:#202020}
+.ringkas .tanda{font-size:13px;padding:2px 6px 3px}.ringkas .tanda span{font-size:12px}.ringkas .tanda:not(.ucap) span{display:none}.ringkas .tanda i{min-width:17px;height:17px;font-size:12px;right:-7px;top:-8px}
+.tanda.papan{background:rgba(24,12,12,.78);color:#fff}.tanda.papan:after{display:none}
+.tanda.ucap{z-index:2;background:var(--kuning);color:#3d2500}.tanda.ucap span{color:#3d2500}.tanda.ucap:after{border-top-color:var(--kuning)}
+.muat{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;color:#fff;font-weight:600;background:var(--latar);padding:20px}.muat img{width:92px;height:auto;margin:0 auto}
+.muat.lepas{opacity:0;transition:opacity .5s;pointer-events:none}
+.atasan{position:absolute;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px;pointer-events:none}
+.atasan img{width:58px;height:auto;background:#fff;border-radius:8px;padding:5px 6px;flex:none}
+.jam{background:rgba(24,12,12,.74);border-radius:8px;padding:5px 10px 6px;font:700 19px/1 var(--angka);display:flex;align-items:baseline;gap:5px;font-variant-numeric:tabular-nums}.jam small{font:600 13px/1 var(--angka);opacity:.9}
+.atasan,.ikon,.ruangan,.pesan{z-index:1}
+.lihat0{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ikon{position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));display:grid;gap:0;justify-items:end}
+.ikon button{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;color:#fff}
+.ikon button>svg,.ikon button>span{box-sizing:content-box;width:20px;height:20px;padding:8px;border-radius:10px;background:rgba(24,12,12,.74)}
+.ikon button>span{font:600 23px/19px Barlow,Arial,sans-serif;text-align:center}
+.ikon button[aria-pressed=true]>svg{background:#d7000b}.ikon button:hover>svg,.ikon button:hover>span{background:#3a1718}.ikon button[aria-pressed=true]:hover>svg{background:#b30008}
+.ikon [aria-pressed=true] .coret{display:none}.ikon button[hidden]{display:none}
+.suara{display:flex;align-items:center;height:44px;padding:0 4px 0 0;position:absolute;right:48px;top:0}.suara[hidden]{display:none}.suara input{accent-color:#fff;width:96px;height:36px;margin:0;padding:0 10px;box-sizing:content-box;background:rgba(24,12,12,.74);border-radius:10px}
+.pesan{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(60px + env(safe-area-inset-bottom));background:rgba(24,12,12,.82);border-radius:9px;padding:7px 13px 8px;font-size:15px;line-height:1.3;text-align:center;width:max-content;max-width:calc(100% - 32px);pointer-events:none;transition:opacity .35s}.pesan.pergi{opacity:0}
+.ruangan{position:absolute;left:0;right:0;bottom:0;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding:4px 7px max(6px,env(safe-area-inset-bottom))}.ruangan::-webkit-scrollbar{display:none}
+.ruangan button{flex:none;height:44px;border:0;background:none;padding:0 3px;display:grid;place-items:center;color:#fff}
+.ruangan button>span{display:flex;align-items:center;gap:6px;height:33px;border-radius:9px;padding:0 10px;background:rgba(24,12,12,.74);font-weight:600;font-size:14px;line-height:1;white-space:nowrap}
+.ruangan button:hover>span{background:#3a1718}.ruangan button[aria-pressed=true]>span{background:#fff;color:#a50009}
+.ruangan b{min-width:18px;height:18px;border-radius:9px;padding:0 4px;background:var(--kuning);color:#3d2500;display:grid;place-items:center;font:700 13px/1 var(--angka)}
+.muka{display:flex;gap:12px;justify-content:space-between}.muka img{width:84px;height:auto;flex:none;align-self:flex-start;margin:-4px 0 -6px}
+.panel{position:absolute;z-index:3;background:var(--panel);color:var(--ink);overflow:auto;overscroll-behavior:contain;padding:0 18px 20px}
+.panel h2{font-size:28px}.panel .tugas{color:var(--abu);margin-top:3px}
+.panel .waktu{font-size:14px;color:var(--abu);margin-top:2px}
+.gagang{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;margin:0 -18px;padding:0 6px 0 18px;height:44px;background:var(--panel)}
+.gagang button{border:0;background:none;padding:0;height:44px;min-width:44px;display:grid;place-items:center;font-weight:600;font-size:15px}.gagang .tarik{flex:1;justify-content:start;touch-action:none}.gagang .tarik:before{content:"";width:44px;height:5px;border-radius:3px;background:light-dark(#b9aeac,#6d5453);position:absolute;left:50%;margin-left:-22px;top:8px}
+.gagang svg{display:block}
+@media(max-width:1019px){
+ .panel{left:0;right:0;bottom:0;height:54%;border-radius:16px 16px 0 0;transform:translateY(105%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.3,1),visibility 0s .32s,height .25s}
+ .buka .panel{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.3,1),height .25s}.buka.lebar .panel{height:92%}
+ .buka .ruangan{visibility:hidden}.buka .pesan{bottom:auto;top:calc(56px + env(safe-area-inset-top));z-index:4}
+}
+@media(max-width:1019px) and (orientation:landscape) and (max-height:560px){
+ .panel{left:auto;top:0;height:100%!important;width:min(400px,52%);border-radius:0;transform:translateX(105%)}.gagang .tarik{visibility:hidden}
+}
+@media(hover:none){.suara{display:none!important}.ikon .zoom{display:none}}
+@media(min-width:1020px){
+ .kantor{display:grid;grid-template-columns:minmax(0,1fr) 410px}
+ .panggung,.panel{position:relative;inset:auto}.panel{height:100%;padding-top:18px}.gagang{display:none}
+ .panggung{height:100%}.ruangan{justify-content:safe center;padding-bottom:10px}.ruangan button{padding:0 2px}.ruangan button>span{padding:0 8px;gap:5px}.atasan img{width:70px}.jam{font-size:22px}
+}
+.temuan{margin-top:12px;border-top:1px solid var(--garis)}
+.temuan li{padding:10px 0;border-bottom:1px solid var(--garis)}
+.temuan b{display:block;font:700 23px/1.15 var(--angka);color:var(--merah)}
+.putus{background:var(--kuning);color:#3d2500;border-radius:8px;padding:13px 14px;margin-top:14px}
+.putus p{font-weight:600;line-height:1.35}.putus small{display:block;font-size:14px;margin-top:3px}
+.putus div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.putus button{min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid #3d2500;background:none;font-weight:600}
+.putus button.ya{background:#202020;color:#fff;border-color:#202020}
+.putus.sudah{background:none;color:inherit;border:1.5px solid var(--garis)}.putus.sudah button{border-color:currentColor;padding:0 12px}
+.putus .hasil{font-weight:600}
+.putus a.ya{display:inline-grid;place-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#202020;color:#fff;font-weight:600;text-decoration:none}
+.keClaude{display:grid;place-items:center;min-height:46px;border-radius:8px;background:#d7000b;color:#fff;font-weight:600;text-decoration:none;margin-top:16px}
+.subjudul{font-size:22px;margin-top:24px}
+.usul{border:1.5px solid var(--garis);border-radius:8px;margin-top:10px;padding:0 12px}.usul[open]{padding-bottom:12px}.usul summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}.usul summary::-webkit-details-marker{display:none}.usul summary b{font-weight:600}.usul summary span{font-size:15px;color:var(--abu);display:flex;align-items:center;gap:8px;white-space:nowrap}.usul summary span:after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px)}.usul[open] summary span:after{transform:rotate(225deg) translate(-2px,-2px)}
+.batang{margin-top:14px;display:grid;gap:5px}
+.batang li{display:grid;grid-template-columns:92px minmax(0,1fr) 86px;gap:8px;align-items:center;font-size:15px;line-height:1.2}
+.batang i{display:block;height:15px;background:light-dark(#b9b2b1,#77605f);position:relative}
+.batang .turun i{background:var(--merah)}
+.batang u{position:absolute;top:-3px;bottom:-3px;width:2.5px;background:var(--ink)}
+.batang em{font:600 16px/1 var(--angka);text-align:right;white-space:nowrap}
+.ket{font-size:14px;color:var(--abu);margin-top:9px}
+.temuan .atas{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.temuan .atas button{flex:none;min-height:44px;margin:-8px -6px -6px 0;padding:0 6px;border:0;background:none;color:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tanya{margin-top:16px}.putus .tanya{display:block;margin-top:12px;padding-top:12px;border-top:1.5px solid rgba(61,37,0,.28)}.putus.sudah .tanya{border-color:var(--garis)}.temuan .tanya{margin-top:8px}
+.tanya label{font-weight:600}
+.tanya form{display:flex;gap:8px;margin-top:6px}
+.tanya input{flex:1;min-width:0;min-height:46px;border:1.5px solid light-dark(#8d8483,#8a6f6e);border-radius:8px;background:light-dark(#fff,#1f1011);color:light-dark(#202020,#f7efee);padding:0 12px}
+.tanya input::placeholder{color:light-dark(#6b6463,#b9a9a8)}
+.tanya form button{min-height:46px;border:0;border-radius:8px;background:#d7000b;color:#fff;font-weight:600;padding:0 18px}
+.putus .tanya form button{background:#202020;border:0;color:#fff}
+.tanya form button:disabled{opacity:.6}
+.saran{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:4px;align-items:center}
+.putus .saran{gap:2px 16px;margin-top:4px}
+.saran button,.putus .saran button{border:0;background:none;padding:0;min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:3px;font-size:15px;font-weight:500}
+.temuan .obrolan li{border:0;padding:0}.temuan .obrolan b{font:inherit;font-weight:600;color:inherit}
+.tanya .langsung{font-size:14px;margin-top:8px;font-weight:400}.langsung a{color:inherit;font-weight:600}
+.obrolan{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:12px}
+.obrolan b{display:block;font:inherit;font-weight:600}
+.obrolan p,.putus .obrolan p{white-space:pre-wrap;font-weight:400;line-height:1.5;margin-top:4px;background:light-dark(#f5f1f0,#331f20);color:light-dark(#202020,#f7efee);border-radius:8px;padding:11px 13px;overflow-wrap:anywhere}
+.putus .obrolan p{background:light-dark(#fff,#331f20)}
+.rinci{margin-top:14px;font-size:15px;display:grid;gap:7px}
+.rinci dt{font-weight:600;display:inline}.rinci dd{display:inline;color:var(--abu)}
+</style>
+<header class="kantor" id="atas">
+ <div class="panggung"><canvas id="kantor" role="img" aria-label="Kantor 3D Wills. Moka Boy lagi pada kerja di ruangannya"></canvas><div id="label"></div>
+  <div class="atasan"><img src="moka/logo-kecil.png" alt="Wills Coffee"><h2 class="lihat0">Office virtual Wills</h2><time class="jam" id="jam"></time></div>
+  <div class="ikon"><button id="musik" aria-pressed="false" aria-label="Musik" title="Musik"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.5l11-2V16"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="16" r="2.8"/><path class="coret" d="M3 3l18 18"/></svg></button><label class="suara" id="suara" hidden><span class="lihat0">Volume musik</span><input type="range" id="volume" min="0" max="100" value="45"></label>
+   <button id="panggil" aria-pressed="false" aria-label="Panggil semua ke ruang owner" title="Panggil semua"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.4 2.6-5.6 6-5.6s6 2.2 6 5.6"/><path d="M15.6 5.2a3.2 3.2 0 0 1 0 5.7M17.6 14.4c2.1.8 3.4 2.6 3.4 5.1"/></svg></button><button id="semuaR" aria-label="Lihat semua ruangan" title="Lihat semua"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/><path d="M8 11.5l4-3.3 4 3.3V16H8z"/></svg></button><button id="info" aria-label="Cara kerja kantor ini" title="Cara kerja"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.6v.1"/></svg></button><button id="besar" class="zoom" aria-label="Perbesar" title="Perbesar"><span>+</span></button><button id="kecil" class="zoom" aria-label="Perkecil" title="Perkecil"><span>−</span></button></div>
+  <p class="pesan pergi" id="pesan" role="status"></p>
+  <div class="ruangan" id="ruangan" role="group" aria-label="Pilih ruangan"></div>
+  <div class="muat" id="muat"><img src="moka/lambai.webp" width="290" height="374" alt=""><span id="muatTeks">Bentar, kantornya lagi disiapin…</span></div>
+ </div>
+ <section class="panel" id="panel" aria-live="polite" tabindex="-1"></section>
+</header>
+
+<style>
+.balik{border:0;border-radius:9px;background:#d7000b;color:#fff;font-weight:600;min-height:44px;padding:0 16px;margin-bottom:22px}
+.hari ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;border-top:4px solid var(--merah)}
+.hari li{padding:14px 22px 0 0;position:relative}
+.hari li:before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--merah)}
+.hari b{display:block;font:700 40px/1 var(--angka);margin:4px 0 8px}
+.hari p{color:var(--abu);margin-top:4px}
+@media(max-width:760px){.hari ol{grid-template-columns:1fr;border-top:0;border-left:4px solid var(--merah);margin-left:8px}.hari li{padding:0 0 24px 24px}.hari li:last-child{padding-bottom:0}.hari li:before{top:4px;left:-11px}.hari b{font-size:34px}}
+</style>
+<section class="band hari"><div class="isi">
+ <button class="balik" data-naik>Balik ke kantor</button>
+ <h2>Sehari empat kali lapor</h2>
+ <ol>
+  <li><b>05.30</b><h3>Laporan pagi</h3><p>Kepala kantor ngerangkum semua ruangan jadi satu layar. Yang paling mepet ditaruh paling atas.</p></li>
+  <li><b>10.30</b><h3>Cek outlet buka</h3><p>Sistem mastiin semua kasir udah nyimpan transaksi. Kalau ada yang kosong, langsung disebut outletnya.</p></li>
+  <li><b>17.00</b><h3>Cek stok warehouse</h3><p>Warehouse ngitung bahan yang tinggal cukup dua hari ke bawah, jadi daftar belanjanya siap buat besok.</p></li>
+  <li><b>22.30</b><h3>Baca closing</h3><p>Finance nyocokin cash, QRIS, sama pengeluaran tiap outlet, terus nandain yang selisih.</p></li>
+ </ol>
+</div></section>
+
+<style>
+.wewenang{background:light-dark(#f7f1f0,#241617)}
+.tiga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-radius:10px;overflow:hidden}
+.tiga div{padding:22px 22px 26px}
+.tiga .a{background:var(--panel)}.tiga .b{background:var(--kuning);color:#3d2500}.tiga .c{background:#202020;color:#fff}
+.tiga ul{margin-top:12px;display:grid;gap:9px}
+.tiga li{line-height:1.38}
+.tiga h3{font-size:24px;line-height:1.1}
+.wewenang .akhir{margin-top:20px;max-width:68ch}
+@media(max-width:760px){.tiga{grid-template-columns:1fr}}
+</style>
+<section class="band wewenang"><div class="isi">
+ <h2>AI yang ngitung, kamu yang mutusin</h2>
+ <div class="tiga">
+  <div class="a"><h3>Jalan sendiri</h3><ul><li>Baca Google Sheets Wills</li><li>Ngitung, bandingin, dan nandain yang aneh</li><li>Nyiapin draf: daftar belanja, caption, pesan ke outlet</li><li>Ngingetin tenggat</li></ul></div>
+  <div class="b"><h3>Nunggu kamu setuju</h3><ul><li>Ubah isi Sheets, itu pun setelah semua outlet closing</li><li>Benerin harga bahan atau penerimaan dobel</li><li>Ubah jadwal dan data barista</li><li>Pasang perbaikan kode</li></ul></div>
+  <div class="c"><h3>Nggak akan pernah</h3><ul><li>Transfer uang atau bayar tagihan</li><li>Hapus data atau buka bulan yang udah ditutup</li><li>Kirim pesan ke tim, pelanggan, atau investor atas nama kamu</li><li>Mutusin hukum akad. Itu urusan ustadz</li><li>Nuduh siapa yang salah tanpa bukti</li></ul></div>
+ </div>
+ <p class="akhir" data-isi="tim">Setelah kamu setuju, yang ngerjain di lapangan tetap tim.</p>
+</div></section>
+
+<style>
+.tahap ol{margin-top:28px;display:grid;gap:0}
+.tahap li{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1fr);gap:8px 30px;padding:20px 0;border-top:1.5px solid var(--garis)}
+.tahap li:last-child{border-bottom:1.5px solid var(--garis)}
+.tahap b{font:700 27px/1.1 var(--angka);color:var(--merah)}
+.tahap p{color:var(--abu);margin-top:4px}
+.tahap .syarat h3{font-size:16px}
+.mesin{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px;font-weight:600;line-height:1.25}
+.mesin span{background:#d7000b;color:#fff;padding:13px 16px;border-radius:8px}
+.mesin i{flex:0 0 30px;height:3px;background:var(--ink);position:relative}
+.mesin i:after{content:"";position:absolute;right:-1px;top:-5px;border:6.5px solid transparent;border-left-color:var(--ink);border-right:0}
+.tahap .akhir{color:var(--ink);max-width:68ch;margin-top:18px}
+@media(max-width:760px){.tahap li{grid-template-columns:1fr}.mesin{flex-direction:column;align-items:flex-start;gap:8px}.mesin i{flex:none;width:3px;height:22px;margin-left:24px}.mesin i:after{right:auto;left:-5px;top:auto;bottom:-3px;border:6.5px solid transparent;border-top-color:var(--ink);border-bottom:0}}
+</style>
+<section class="band tahap"><div class="isi">
+ <h2>Mulai dari empat karyawan dulu</h2>
+ <ol>
+  <li><b>Senin, 4 Januari</b><div><h3>Kepala kantor, Finance, Warehouse, HR</h3><p data-isi="tahap1">Baru baca data aja.</p></div><div class="syarat"><h3>Lanjut kalau</h3><p>14 hari berturut-turut laporannya cocok sama cek manual.</p></div></li>
+  <li><b>Senin, 18 Januari</b><div><h3>Penjualan, Jadwal, Sistem</h3><p>Bahan rapat Raker tinggal ambil dari sini, nggak usah nyusun dari awal lagi.</p></div><div class="syarat"><h3>Lanjut kalau</h3><p>Target harian tiap outlet dan penanggung jawab tiap divisi udah disahin di Raker.</p></div></li>
+  <li><b>Senin, 1 Februari</b><div><h3>Pemasaran, dan tombol Setuju mulai jalan</h3><p>Yang kamu setujui dikerjain malamnya setelah closing. Datanya dicadangin dulu dan semua perubahan dicatat.</p></div><div class="syarat"><h3>Biar aman</h3><p>Satu jenis perubahan dulu, misalnya harga bahan. Nambahnya pelan-pelan.</p></div></li>
+ </ol>
+ <div class="mesin"><span>Google Sheets outlet, warehouse, tim</span><i></i><span>Dibaca Claude sesuai jadwal</span><i></i><span>Tampil di sini, dikunci sandi</span></div>
+ <p class="akhir" data-isi="mesin"></p>
+ <button id="keluar">Keluar dari HP ini</button>
+</div></section>
+</div>
+<script src="js/three.min.js"></script>
+<script src="js/moka.js"></script>
+<script src="js/kantor.js"></script>
+<script src="js/office.js"></script>
+<script src="js/alamat.js"></script>
+<script src="js/kunci.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
