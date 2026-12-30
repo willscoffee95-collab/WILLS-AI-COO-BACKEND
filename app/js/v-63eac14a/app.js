@@ -29,10 +29,12 @@ let ajak=null;const terpasang=matchMedia('(display-mode:standalone)').matches||n
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ajak=e;$('#pasang').hidden=false});
 $('#pasang').addEventListener('click',async()=>{if(!ajak)return;ajak.prompt();await ajak.userChoice;ajak=null;$('#pasang').hidden=true});
 if(!terpasang&&ios&&ALAMAT)$('#caraIos').hidden=false;
-/* kalau ada versi baru, muat ulang sendiri: langsung kalau baru dibuka, atau nanti waktu aplikasinya ditinggal */
-if('serviceWorker'in navigator){const ada=!!navigator.serviceWorker.controller;let sudah=false;const ulang=()=>{if(!sudah){sudah=true;location.reload()}};
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!ada)return;if(performance.now()<25000||document.hidden)ulang();else document.addEventListener('visibilitychange',()=>{if(document.hidden)ulang()})});
- navigator.serviceWorker.register('sw.js').catch(()=>{})}
+/* kalau ada versi baru waktu aplikasinya masih kebuka: muat ulang sendiri, langsung kalau baru dilihat lagi, atau nanti waktu ditinggal */
+if('serviceWorker'in navigator){const ada=!!navigator.serviceWorker.controller,aku=document.querySelector('script[src*="/v-"]')?.getAttribute('src');let sudah=false,lihat=Date.now();const ulang=()=>{if(!sudah){sudah=true;location.reload()}};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)lihat=Date.now()});
+ navigator.serviceWorker.addEventListener('controllerchange',async()=>{if(!ada||!aku)return;try{const t=await (await fetch('./',{cache:'no-store'})).text();if(!t.includes('/v-')||t.includes(aku))return}catch(_){return}
+  if(Date.now()-lihat<20000||document.hidden)ulang();else document.addEventListener('visibilitychange',()=>{if(document.hidden)ulang()})});
+ navigator.serviceWorker.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}
 /* tanpa server: pakai kunci HP */
 async function modeKunci(){$('#masuk').hidden=true;
  if(!window.isSecureContext||!window.indexedDB||!crypto.subtle){kabar('Browser ini nggak bisa dipakai. Coba buka di Chrome atau Safari biasa, ya.',1);return}

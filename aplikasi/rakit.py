@@ -10,6 +10,8 @@ shutil.copy('/home/claude/uji3d/three.min.js',f'{H}/js/three.min.js');[shutil.co
 for f in('logo.webp','logo-kecil.png','hati.webp','jempol.webp','kepalan.webp','lambai.webp','peace.webp','salam.webp','silang.webp','tunjuk.webp','girl1.webp','girl2.webp'):shutil.copy(f'{O}/moka/{f}',f'{H}/moka/')
 shutil.copy(f'{O}/musik-jazz.mp3',H)
 open(f'{H}/js/alamat.js','w').write('/* Alamat server Google Apps Script. Bukan rahasia: isinya tetap dikunci sandi. */\nwindow.OFFICE_ALAMAT='+json.dumps(alamat)+';\n')
+# nama folder kode ikut versinya, supaya HP yang masih menyimpan versi lama langsung mengambil yang baru
+KODE=('moka','kantor','office','kunci','app');vk='v-'+hashlib.sha256(b''.join(open(f'{H}/js/{x}.js','rb').read() for x in KODE)).hexdigest()[:8];os.makedirs(f'{H}/js/{vk}');[shutil.move(f'{H}/js/{x}.js',f'{H}/js/{vk}/{x}.js') for x in KODE]
 s=open(f'{O}/index.html').read()
 i=s.index('<meta name="claude:search"');j=s.index('\n',i);s=s[:i]+'''<meta name="description" content="Aplikasi office owner Wills Coffee.">
 <meta name="robots" content="noindex,nofollow">
@@ -23,7 +25,7 @@ s=s.replace('<title>Office virtual Wills</title>','<title>Wills Office</title>',
 i=s.index('<body>')+6;j=s.index('<script src="https://cdn.jsdelivr.net');tubuh=s[i:j]
 k=tubuh.rindex('</div></section>');tubuh=tubuh[:k]+' <button id="keluar">Keluar dari HP ini</button>\n'+tubuh[k:]
 tubuh=tubuh.replace('<h1 class="lihat0">Office virtual Wills</h1>','<h2 class="lihat0">Office virtual Wills</h2>').replace('Tampil di sini, cuma di akunmu','Tampil di sini, dikunci sandi').replace('Kerjanya pakai jatah Claude kamu, makanya laporannya dibatasi empat kali sehari.','')
-s=s[:i]+'\n'+open(f'{S}/gerbang.html').read()+'<div id="isiOffice" hidden>\n'+tubuh.strip()+'\n</div>\n'+''.join(f'<script src="js/{x}.js"></script>\n' for x in('three.min','moka','kantor','office','alamat','kunci','app'))+'</body>\n</html>\n'
+s=s[:i]+'\n'+open(f'{S}/gerbang.html').read()+'<div id="isiOffice" hidden>\n'+tubuh.strip()+'\n</div>\n'+''.join(f'<script src="js/{vk+chr(47) if x in KODE else str()}{x}.js"></script>\n' for x in('three.min','moka','kantor','office','alamat','kunci','app'))+'</body>\n</html>\n'
 open(f'{H}/index.html','w').write(s)
 # ikon: Moka Boy di atas merah Wills
 def ikon(n,isi,bulat=0):
